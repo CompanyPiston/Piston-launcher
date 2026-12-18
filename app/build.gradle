@@ -1,0 +1,37 @@
+plugins {
+    id("com.android.application")
+}
+
+android {
+    namespace "org.mcvr.launcher"
+    compileSdkVersion = "android-34"
+    ndkVersion = "26.1.10909125"
+    buildToolsVersion = "30.0.3"
+
+    defaultConfig {
+        applicationId "org.mcvr.launcher"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+        multiDexEnabled true
+        ndk.abiFilters.add("arm64-v8a")   // Quest 2 / Quest 3 / Quest 3S
+    }
+
+    packagingOptions {
+        // The JRE loads native libs by path (libawt_xawt.so etc.), they must be extracted on install
+        jniLibs.useLegacyPackaging = true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // sideloaded builds; replace with your own keystore if you publish
+        }
+    }
+}
+
+dependencies {
+    implementation(project(":"))
+    implementation("androidx.annotation:annotation:1.7.1")
+}
